@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://c1sy2lc6fdy63"]
+
+[ext_resource type="Script" uid="uid://duuvuu6n2drlw" path="res://script/ui/welcome.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://bq6cmqfanmcwe" path="res://theme/new_theme.tres" id="2_4ic86"]
+[ext_resource type="Texture2D" uid="uid://bsxk5v4yfhifx" path="res://sprite/logo.png" id="2_logo"]
+[ext_resource type="Texture2D" uid="uid://dkfc4nnuwonwg" path="res://sprite/active_option.png" id="3_option"]
+[ext_resource type="FontFile" path="res://font/PressStart2P.ttf" id="4_font"]
+
+[node name="welcome" type="Node2D" unique_id=1273214101]
+script = ExtResource("1_script")
+
+[node name="Control" type="Control" parent="." unique_id=773055616]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 480.0
+theme = ExtResource("2_4ic86")
+
+[node name="Logo" type="Sprite2D" parent="Control" unique_id=1589079210]
+position = Vector2(320, 112)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_logo")
+
+[node name="Subtitle" type="Label" parent="Control" unique_id=1794282541]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 195.0
+offset_right = 540.0
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 14
+text = "WELCOME TO THE MUSHROOM KINGDOM"
+horizontal_alignment = 1
+
+[node name="Options" type="Node2D" parent="Control" unique_id=1098199203]
+
+[node name="Selection" type="Sprite2D" parent="Control/Options" unique_id=1011049855]
+position = Vector2(190, 264)
+texture = ExtResource("3_option")
+
+[node name="OnePlayer" type="Label" parent="Control/Options" unique_id=1292909425]
+offset_left = 215.0
+offset_top = 251.0
+offset_right = 455.0
+offset_bottom = 280.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 16
+text = "1 PLAYER GAME"
+
+[node name="TwoPlayer" type="Label" parent="Control/Options" unique_id=1815710108]
+offset_left = 215.0
+offset_top = 286.0
+offset_right = 455.0
+offset_bottom = 315.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 16
+text = "2 PLAYER GAME"
+
+[node name="SelectWorld" type="Label" parent="Control/Options" unique_id=145450902]
+offset_left = 215.0
+offset_top = 321.0
+offset_right = 455.0
+offset_bottom = 350.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 16
+text = "SELECT WORLD"
+
+[node name="MapEditor" type="Label" parent="Control/Options" unique_id=903824484]
+offset_left = 215.0
+offset_top = 356.0
+offset_right = 455.0
+offset_bottom = 385.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 16
+text = "MAP EDITOR"
+
+[node name="Settings" type="Label" parent="Control/Options" unique_id=1334668909]
+offset_left = 215.0
+offset_top = 391.0
+offset_right = 455.0
+offset_bottom = 420.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 16
+text = "SETTINGS"
+
+[node name="Ground" type="ColorRect" parent="Control" unique_id=918169071]
+layout_mode = 0
+offset_top = 451.0
+offset_right = 640.0
+offset_bottom = 480.0
+color = Color(0.36, 0.24, 0.12, 1)
+
+[node name="Grass" type="ColorRect" parent="Control" unique_id=1888187828]
+layout_mode = 0
+offset_top = 445.0
+offset_right = 640.0
+offset_bottom = 451.0
+color = Color(0.31, 0.78, 0.22, 1)
+
+[node name="PreviewNote" type="Label" parent="Control" unique_id=589714260]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 451.0
+offset_right = 430.0
+offset_bottom = 477.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 10
+text = "MENU PREVIEW"
+horizontal_alignment = 1
+
+[node name="ControlHint" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 424.0
+offset_right = 420.0
+offset_bottom = 442.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 10
+text = "UP/DOWN SELECT   H or G or ENTER START"

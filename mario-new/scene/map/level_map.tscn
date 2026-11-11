@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/map/level_map.gd" id="1_map"]
+[ext_resource type="PackedScene" path="res://scene/map/camera_follow.tscn" id="2_camera"]
+
+[node name="LevelMap" type="Node2D"]
+script = ExtResource("1_map")
+
+[node name="Camera2D" parent="." instance=ExtResource("2_camera")]
+
+[node name="Tiles" type="Node2D" parent="."]

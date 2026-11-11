@@ -1,7 +1,18 @@
-[gd_scene format=3 uid="uid://b3gu3ul0c2ow2"]
+[gd_scene format=3]
 
-[node name="static" type="StaticBody2D" unique_id=471887356]
+[ext_resource type="Script" path="res://script/map/static_tile.gd" id="1_tile"]
 
-[node name="shape" type="CollisionShape2D" parent="." unique_id=341112201]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tile"]
+size = Vector2(32, 32)
 
-[node name="ani" type="AnimatableBody2D" parent="." unique_id=1437632561]
+[node name="static" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_tile")
+
+[node name="shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tile")
+
+[node name="visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-15, -15, 15, -15, 15, 15, -15, 15)
+color = Color(0.72, 0.27, 0.12, 1)

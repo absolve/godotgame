@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://2ffvqs87fi6i"]
+
+[ext_resource type="Script" uid="uid://bpp0mifwcsy48" path="res://script/ui/title.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://font/PressStart2P.ttf" id="2_font"]
+
+[sub_resource type="Theme" id="Theme_title"]
+default_font = ExtResource("2_font")
+default_font_size = 12
+
+[node name="Title" type="CanvasLayer" unique_id=384813155]
+layer = 2
+script = ExtResource("1_script")
+
+[node name="Bar" type="Control" parent="." unique_id=352254571]
+offset_right = 640.0
+offset_bottom = 140.0
+theme = SubResource("Theme_title")
+
+[node name="Player1Title" type="Label" parent="Bar"]
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 110.0
+offset_bottom = 24.0
+text = "MARIO 1"
+
+[node name="Player1Score" type="Label" parent="Bar"]
+offset_left = 125.0
+offset_top = 8.0
+offset_right = 215.0
+offset_bottom = 24.0
+text = "0000000"
+
+[node name="Player1Coins" type="Label" parent="Bar"]
+offset_left = 230.0
+offset_top = 8.0
+offset_right = 280.0
+offset_bottom = 24.0
+text = "x00"
+
+[node name="Player2Title" type="Label" parent="Bar"]
+offset_left = 14.0
+offset_top = 36.0
+offset_right = 110.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+text = "MARIO 2"
+
+[node name="Player2Score" type="Label" parent="Bar"]
+offset_left = 125.0
+offset_top = 36.0
+offset_right = 215.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+text = "-------"
+
+[node name="Player2Coins" type="Label" parent="Bar"]
+offset_left = 230.0
+offset_top = 36.0
+offset_right = 280.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+text = "x--"
+
+[node name="Player3Title" type="Label" parent="Bar"]
+offset_left = 14.0
+offset_top = 64.0
+offset_right = 110.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+text = "MARIO 3"
+
+[node name="Player3Score" type="Label" parent="Bar"]
+offset_left = 125.0
+offset_top = 64.0
+offset_right = 215.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+text = "-------"
+
+[node name="Player3Coins" type="Label" parent="Bar"]
+offset_left = 230.0
+offset_top = 64.0
+offset_right = 280.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+text = "x--"
+
+[node name="Player4Title" type="Label" parent="Bar"]
+offset_left = 14.0
+offset_top = 92.0
+offset_right = 110.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+text = "MARIO 4"
+
+[node name="Player4Score" type="Label" parent="Bar"]
+offset_left = 125.0
+offset_top = 92.0
+offset_right = 215.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+text = "-------"
+
+[node name="Player4Coins" type="Label" parent="Bar"]
+offset_left = 230.0
+offset_top = 92.0
+offset_right = 280.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+text = "x--"
+
+[node name="WorldTitle" type="Label" parent="Bar"]
+offset_left = 390.0
+offset_top = 8.0
+offset_right = 500.0
+offset_bottom = 24.0
+text = "WORLD"
+horizontal_alignment = 1
+
+[node name="WorldValue" type="Label" parent="Bar"]
+offset_left = 390.0
+offset_top = 36.0
+offset_right = 500.0
+offset_bottom = 52.0
+text = "1-1"
+horizontal_alignment = 1
+
+[node name="TimeTitle" type="Label" parent="Bar"]
+offset_left = 520.0
+offset_top = 8.0
+offset_right = 620.0
+offset_bottom = 24.0
+text = "TIME"
+horizontal_alignment = 1
+
+[node name="TimeValue" type="Label" parent="Bar"]
+offset_left = 520.0
+offset_top = 36.0
+offset_right = 620.0
+offset_bottom = 52.0
+text = "400"
+horizontal_alignment = 1
+
+[node name="LivesTitle" type="Label" parent="Bar"]
+offset_left = 390.0
+offset_top = 64.0
+offset_right = 500.0
+offset_bottom = 80.0
+text = "LIVES"
+horizontal_alignment = 1
+
+[node name="LivesValue" type="Label" parent="Bar"]
+offset_left = 390.0
+offset_top = 92.0
+offset_right = 500.0
+offset_bottom = 108.0
+text = "x03"
+horizontal_alignment = 1

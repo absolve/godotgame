@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/item/mushroom.tscn" id="1_mushroom"]
+[ext_resource type="Script" path="res://script/item/mushroom_1up.gd" id="2_1up"]
+
+[node name="mushroom_1up" instance=ExtResource("1_mushroom")]
+script = ExtResource("2_1up")
+
+[node name="visual" parent="." index="1"]
+color = Color(0.16, 0.72, 0.3, 1)

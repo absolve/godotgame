@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/static.tscn" id="1_static"]
+[ext_resource type="Script" path="res://script/map/brick.gd" id="2_brick"]
+
+[node name="brick" instance=ExtResource("1_static")]
+collision_layer = 65
+script = ExtResource("2_brick")
+
+[node name="visual" parent="." index="1"]
+color = Color(0.72, 0.27, 0.12, 1)
+polygon = PackedVector2Array(-15, -15, 15, -15, 15, 15, -15, 15)
+
+[node name="seam" type="Polygon2D" parent="visual"]
+color = Color(0.45, 0.15, 0.06, 1)
+polygon = PackedVector2Array(-15, -1, 15, -1, 15, 1, -15, 1)
+
+[node name="seamV" type="Polygon2D" parent="visual"]
+color = Color(0.45, 0.15, 0.06, 1)
+polygon = PackedVector2Array(-1, -15, 1, -15, 1, -1, -1, -1)
+
+[node name="seamV2" type="Polygon2D" parent="visual"]
+color = Color(0.45, 0.15, 0.06, 1)
+polygon = PackedVector2Array(-1, 1, 1, 1, 1, 15, -1, 15)

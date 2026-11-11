@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/object.tscn" id="1_object"]
+[ext_resource type="Script" path="res://script/enemy/enemy.gd" id="2_enemy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy"]
+size = Vector2(24, 24)
+
+[node name="enemy" instance=ExtResource("1_object")]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("2_enemy")
+
+[node name="shape" parent="." index="0"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_enemy")
+
+[node name="visual" type="Polygon2D" parent="."]
+color = Color(0.55, 0.33, 0.13, 1)
+polygon = PackedVector2Array(-12, 8, -12, -2, -8, -10, 8, -10, 12, -2, 12, 8)

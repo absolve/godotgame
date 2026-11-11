@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/item/item.tscn" id="1_item"]
+[ext_resource type="Script" path="res://script/item/fireflower.gd" id="2_flower"]
+
+[node name="fireflower" instance=ExtResource("1_item")]
+script = ExtResource("2_flower")
+
+[node name="visual" parent="." index="1"]
+color = Color(0.95, 0.45, 0.1, 1)
+polygon = PackedVector2Array(-8, -18, 0, -22, 8, -18, 10, -10, 0, -6, -10, -10)
+
+[node name="stem" type="Polygon2D" parent="visual"]
+color = Color(0.16, 0.62, 0.2, 1)
+polygon = PackedVector2Array(-2, -6, 2, -6, 2, 8, -2, 8)
+
+[node name="leaf" type="Polygon2D" parent="visual"]
+color = Color(0.24, 0.75, 0.28, 1)
+polygon = PackedVector2Array(2, 2, 10, -2, 10, 4, 2, 6)

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/item/item.tscn" id="1_item"]
+[ext_resource type="Script" path="res://script/item/coin.gd" id="2_coin"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_coin"]
+size = Vector2(14, 22)
+
+[node name="coin" instance=ExtResource("1_item")]
+script = ExtResource("2_coin")
+
+[node name="shape" parent="." index="0"]
+shape = SubResource("RectangleShape2D_coin")
+
+[node name="visual" parent="." index="1"]
+color = Color(0.98, 0.78, 0.15, 1)
+polygon = PackedVector2Array(-4, -18, 4, -18, 7, -5, 4, 8, -4, 8, -7, -5)
+
+[node name="inner" type="Polygon2D" parent="visual"]
+color = Color(0.86, 0.55, 0.05, 1)
+polygon = PackedVector2Array(-2, -14, 2, -14, 4, -5, 2, 4, -2, 4, -4, -5)

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/object.tscn" id="1_object"]
+[ext_resource type="Script" path="res://script/fx/fireball.gd" id="2_fireball"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fireball"]
+size = Vector2(12, 12)
+
+[node name="fireball" instance=ExtResource("1_object")]
+collision_layer = 16
+collision_mask = 5
+script = ExtResource("2_fireball")
+
+[node name="shape" parent="." index="0"]
+shape = SubResource("RectangleShape2D_fireball")
+
+[node name="visual" type="Polygon2D" parent="."]
+color = Color(0.98, 0.55, 0.1, 1)
+polygon = PackedVector2Array(-6, 0, -3, -6, 3, -6, 6, 0, 3, 6, -3, 6)
+
+[node name="core" type="Polygon2D" parent="visual"]
+color = Color(0.98, 0.86, 0.3, 1)
+polygon = PackedVector2Array(-3, 0, 0, -3, 3, 0, 0, 3)

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/item/item.tscn" id="1_item"]
+[ext_resource type="Script" path="res://script/item/star.gd" id="2_star"]
+
+[node name="star" instance=ExtResource("1_item")]
+script = ExtResource("2_star")
+selfEmerge = true
+emergeDuration = 0.5
+usesGravity = true
+
+[node name="visual" parent="." index="1"]
+color = Color(0.98, 0.86, 0.2, 1)
+polygon = PackedVector2Array(0, -22, 5, -8, 18, -8, 8, 1, 12, 14, 0, 6, -12, 14, -8, 1, -18, -8, -5, -8)

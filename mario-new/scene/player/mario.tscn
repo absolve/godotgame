@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/object.tscn" id="1_object"]
+[ext_resource type="Script" path="res://script/player/mario.gd" id="1_mario"]
+[ext_resource type="PackedScene" path="res://scene/fsm/state_machine.tscn" id="2_fsm"]
+[ext_resource type="Script" path="res://script/player/mario_states/mario_stand.gd" id="3_stand"]
+[ext_resource type="Script" path="res://script/player/mario_states/mario_walk.gd" id="4_walk"]
+[ext_resource type="Script" path="res://script/player/mario_states/mario_jump.gd" id="5_jump"]
+[ext_resource type="Script" path="res://script/player/mario_states/mario_fall.gd" id="6_fall"]
+[ext_resource type="Script" path="res://script/player/mario_states/mario_crouch.gd" id="7_crouch"]
+[ext_resource type="SpriteFrames" path="res://sprite/mario_small_frames.tres" id="8_frames_small"]
+[ext_resource type="SpriteFrames" path="res://sprite/mario_big_frames.tres" id="9_frames_big"]
+[ext_resource type="Script" path="res://script/player/mario_states/mario_flag_slide.gd" id="10_flag_slide"]
+[ext_resource type="Script" path="res://script/player/mario_states/mario_flag_walk.gd" id="11_flag_walk"]
+[ext_resource type="Script" path="res://script/player/mario_states/mario_dead_jump.gd" id="12_dead_jump"]
+[ext_resource type="Shader" path="res://shader/palette_swap.gdshader" id="13_palette"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
+render_priority = 0
+shader = ExtResource("13_palette")
+shader_parameter/tolerance = 0.22
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_small"]
+size = Vector2(22, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_big"]
+size = Vector2(22, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crouch"]
+size = Vector2(22, 30)
+
+[node name="mario" instance=ExtResource("1_object")]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_mario")
+playerId = 1
+shapeSmall = SubResource("RectangleShape2D_small")
+shapeBig = SubResource("RectangleShape2D_big")
+shapeCrouch = SubResource("RectangleShape2D_crouch")
+framesSmall = ExtResource("8_frames_small")
+framesBig = ExtResource("9_frames_big")
+
+[node name="shape" parent="." index="0"]
+shape = SubResource("RectangleShape2D_small")
+
+[node name="body_area" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 12
+
+[node name="body_shape" type="CollisionShape2D" parent="body_area"]
+shape = SubResource("RectangleShape2D_small")
+
+[node name="ani" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_palette")
+sprite_frames = ExtResource("8_frames_small")
+animation = &"stand"
+
+[node name="StateMachine" parent="." instance=ExtResource("2_fsm")]
+initialState = &"Stand"
+
+[node name="Stand" type="Node" parent="StateMachine"]
+script = ExtResource("3_stand")
+
+[node name="Walk" type="Node" parent="StateMachine"]
+script = ExtResource("4_walk")
+
+[node name="Jump" type="Node" parent="StateMachine"]
+script = ExtResource("5_jump")
+
+[node name="Fall" type="Node" parent="StateMachine"]
+script = ExtResource("6_fall")
+
+[node name="Crouch" type="Node" parent="StateMachine"]
+script = ExtResource("7_crouch")
+
+[node name="FlagSlide" type="Node" parent="StateMachine"]
+script = ExtResource("10_flag_slide")
+
+[node name="FlagWalk" type="Node" parent="StateMachine"]
+script = ExtResource("11_flag_walk")
+
+[node name="DeadJump" type="Node" parent="StateMachine"]
+script = ExtResource("12_dead_jump")

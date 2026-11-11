@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b51nm1hf7q6xe"]
+
+[ext_resource type="PackedScene" path="res://scene/map/level_map.tscn" id="1_map"]
+[ext_resource type="PackedScene" uid="uid://2ffvqs87fi6i" path="res://scene/ui/title.tscn" id="2_title"]
+[ext_resource type="PackedScene" path="res://scene/item/mushroom.tscn" id="3_mushroom"]
+[ext_resource type="PackedScene" path="res://scene/item/fireflower.tscn" id="4_flower"]
+[ext_resource type="PackedScene" path="res://scene/item/star.tscn" id="5_star"]
+
+[node name="test_level" type="Node2D" unique_id=1455300880]
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=145483260]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=244011949]
+offset_right = 640.0
+offset_bottom = 480.0
+color = Color(0.36, 0.58, 0.98, 1)
+
+[node name="LevelMap" parent="." unique_id=32559099 instance=ExtResource("1_map")]
+
+[node name="Instructions" type="CanvasLayer" parent="." unique_id=170643199]
+
+[node name="Label" type="Label" parent="Instructions" unique_id=859789157]
+offset_left = 12.0
+offset_top = 64.0
+offset_right = 630.0
+offset_bottom = 94.0
+text = "P1: WASD move, H jump, G run | P2: Arrows move, RShift jump, RCtrl run | Gamepad0=P1, Gamepad1=P2"
+
+[node name="Title" parent="." unique_id=1506340923 instance=ExtResource("2_title")]
+
+[node name="Mushroom" parent="." instance=ExtResource("3_mushroom")]
+position = Vector2(176, 320)
+
+[node name="Fireflower" parent="." instance=ExtResource("4_flower")]
+position = Vector2(272, 384)
+
+[node name="Star" parent="." instance=ExtResource("5_star")]
+position = Vector2(368, 320)
+selfEmerge = false

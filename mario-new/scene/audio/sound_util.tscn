@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://autoload/sound_util.gd" id="1_sound"]
+
+[node name="SoundUtil" type="Node"]
+script = ExtResource("1_sound")
+
+[node name="bgmPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"bgm"
+
+[node name="sfxPool" type="Node" parent="."]
+
+[node name="sfx0" type="AudioStreamPlayer" parent="sfxPool"]
+bus = &"sfx"
+
+[node name="sfx1" type="AudioStreamPlayer" parent="sfxPool"]
+bus = &"sfx"
+
+[node name="sfx2" type="AudioStreamPlayer" parent="sfxPool"]
+bus = &"sfx"
+
+[node name="sfx3" type="AudioStreamPlayer" parent="sfxPool"]
+bus = &"sfx"
+
+[node name="sfx4" type="AudioStreamPlayer" parent="sfxPool"]
+bus = &"sfx"
+
+[node name="sfx5" type="AudioStreamPlayer" parent="sfxPool"]
+bus = &"sfx"

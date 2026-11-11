@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/static.tscn" id="1_static"]
+[ext_resource type="Script" path="res://script/map/box.gd" id="2_box"]
+
+[node name="box" instance=ExtResource("1_static")]
+collision_layer = 65
+script = ExtResource("2_box")
+
+[node name="visual" parent="." index="1"]
+color = Color(0.9, 0.68, 0.12, 1)
+polygon = PackedVector2Array(-15, -15, 15, -15, 15, 15, -15, 15)
+
+[node name="boltTL" type="Polygon2D" parent="visual"]
+color = Color(0.55, 0.32, 0.04, 1)
+polygon = PackedVector2Array(-13, -13, -9, -13, -9, -9, -13, -9)
+
+[node name="boltTR" type="Polygon2D" parent="visual"]
+color = Color(0.55, 0.32, 0.04, 1)
+polygon = PackedVector2Array(9, -13, 13, -13, 13, -9, 9, -9)
+
+[node name="boltBL" type="Polygon2D" parent="visual"]
+color = Color(0.55, 0.32, 0.04, 1)
+polygon = PackedVector2Array(-13, 9, -9, 9, -9, 13, -13, 13)
+
+[node name="boltBR" type="Polygon2D" parent="visual"]
+color = Color(0.55, 0.32, 0.04, 1)
+polygon = PackedVector2Array(9, 9, 13, 9, 13, 13, 9, 13)
+
+[node name="mark" type="Polygon2D" parent="visual"]
+color = Color(0.6, 0.35, 0.05, 1)
+polygon = PackedVector2Array(-4, -8, 4, -8, 2, -2, 4, 6, -4, 6, -2, -2)

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/fx/brick_piece.gd" id="1_piece"]
+
+[node name="brick_piece" type="Node2D"]
+script = ExtResource("1_piece")
+
+[node name="visual" type="Polygon2D" parent="."]
+color = Color(0.72, 0.27, 0.12, 1)
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)

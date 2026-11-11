@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://bq6cmqfanmcwe"]
+
+[ext_resource type="FontFile" uid="uid://b4uwh2ympgso8" path="res://font/PressStart2P.ttf" id="1_f7io8"]
+
+[resource]
+default_font = ExtResource("1_f7io8")
