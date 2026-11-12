@@ -227,6 +227,13 @@ var BOX_CONTENT: Dictionary[int, ObjType] = {
 	4: ObjType.Mushroom1Up,
 }
 
+## 关底收尾参数（mari0 castleflagmove / firework 段，单位换算为 px 与秒）
+const CASTLE_FLAG_HEIGHT: float = 48.0         # mari0 castleflagstarty 1.5 tile
+const CASTLE_FLAG_SPEED: float = 96.0          # mari0 castleflagspeed 3 tile/s
+const FIREWORK_DELAY: float = 0.55             # mari0 fireworkdelay
+const FIREWORK_END_TIME: float = 2.0           # mari0 endtime（最后一发后的停留）
+const FIREWORK_SCORES: Array[int] = [500, 1000, 2000]
+
 ## 旗杆流程参数（移植自 mari0 mario.lua / variables.lua:320-343，单位改为 px 与秒）
 const FLAG_POLE_HEIGHT: float = 288.0          # 杆高 9 tile（mari0 flag len=9）
 const FLAG_POLE_X_OFFSET: float = 8.0          # 杆中心相对标记格中心（mari0 flagx+6/16）

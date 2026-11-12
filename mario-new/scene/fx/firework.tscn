@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/fx/firework.gd" id="1_firework"]
+[ext_resource type="FontFile" path="res://font/PressStart2P.ttf" id="2_font"]
+
+[node name="firework" type="Node2D"]
+script = ExtResource("1_firework")
+
+[node name="burst" type="Polygon2D" parent="."]
+color = Color(0.98, 0.86, 0.3, 1)
+polygon = PackedVector2Array(0, -14, 4, -4, 14, -4, 6, 2, 9, 12, 0, 6, -9, 12, -6, 2, -14, -4, -4, -4)
+
+[node name="scoreLabel" type="Label" parent="."]
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = -14.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "500"
+horizontal_alignment = 1

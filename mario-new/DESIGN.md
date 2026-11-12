@@ -392,6 +392,17 @@ bodyArea 与 enemy 重叠时（Mario.interactEnemy）：
 | starFlashInterval | 0.05s | 四套配色轮换节奏 |
 | lowTimeSeconds | 100.0 | 剩余时间低于此值切加速版 BGM |
 
+关底收尾参数（MS-7，mari0 `variables.lua:328-334` 换算为 px 与秒）：
+
+| 常量 | 值 | 说明 |
+| --- | ---: | --- |
+| castleFlagHeight | 48 | 旗帜升起行程（旧 1.5 tile） |
+| castleFlagSpeed | 96 | 升旗速度（旧 3 tile/s） |
+| fireworkDelay | 0.55 | 相邻两发烟花间隔 |
+| fireworkEndTime | 2.0 | 最后一发后的停留 |
+| fireworkScores | 500 / 1000 / 2000 | 每发烟花加分（按序号取模） |
+| blockedTime（FlagWalk） | 0.25 | 城堡前被挡 0.25s 即算进门（1-1 有台阶） |
+
 ---
 
 ### 4.4 图块与物品参数（新增，非旧版常量）
@@ -426,7 +437,7 @@ bodyArea 与 enemy 重叠时（Mario.interactEnemy）：
 | 砖块 (brick) | static.tscn | terrain + bumpable | 大形态顶碎（生成 brickPiece）、小形态顶起弹回 |
 | 箱子 (box) | static.tscn | terrain + bumpable | 顶出内容物（蘑菇/火花/星星/金币），resting→empty |
 | 水管 (pipe) | static.tscn | terrain | 阻挡；可进入的水管检测"站在管口+按下"触发 pipeIn |
-| 背景 (bg) | 无碰撞 | — | 纯渲染 |
+| 背景 (bg) | bg.tscn（Node2D + AnimatedSprite2D） | 无碰撞 | 纯渲染，spriteIndex 即动画名 |
 | 平台 (platform/staticPlatform/linkPlatform) | AnimatableBody2D | terrain | 移动/联动平台，站上去随动 |
 
 - 静态图块基类 `static.tscn` 是 `StaticBody2D + CollisionShape2D + Polygon2D`；
@@ -441,6 +452,19 @@ bodyArea 与 enemy 重叠时（Mario.interactEnemy）：
 - 固定图块适合 `StaticBody2D`；
   会移动的平台后续应使用 `AnimatableBody2D`，不应复用静态基类。
 - 动态对象（敌人/物品/马里奥）继承 `object.tscn`（CharacterBody2D + shape）。
+- 背景装饰 `bg`：`scene/map/bg.tscn`（Node2D + AnimatedSprite2D，`z_index=-10`，无碰撞），
+  `spriteIndex` 直接是 `sprite/bg_frames.tres` 的动画名（图集 16 列 × 32px，共 89 帧，取自旧项目 `icon/bg#N.png`）。
+- 关底城堡 `castleFlag`：`scene/map/castle.tscn`（占位建筑 + 旗杆 + `sprite/castle_flag.png` 旗面），
+  底边贴地表线、中心对齐标记格，升旗由 `Castle.raiseFlag()` 驱动。
+
+**MS-7 落地说明（关底收尾）**：
+- 触发链：`FlagWalk` 走到 `flagX + FLAG_WALK_DISTANCE`，**或被地形挡住持续 0.25s** 即视为进城堡
+  （1-1 城堡前有一格 `collision` 台阶，走不满 6 tile），随后隐藏马里奥并 `Game.finishLevel()`。
+- 结算后 `LevelMap.onLevelFinished()` 串起：镜头 `focusOn(castle.x)` → `castle.raiseFlag()`（48px / 96px/s）
+  → 按 `Game.fireworkCount` 每 0.55s 放一发烟花 → 停留 2s → 挂上 `scene/ui/level_clear.tscn`。
+- 烟花数量沿用旧规则：抓杆时剩余时间的个位为 1/3/6 才放，否则为 0；
+  每发按 `FIREWORK_SCORES`（500/1000/2000）加分并飘字。
+- 结算画面显示 WORLD/SCORE/COINS/LIVES，确认后回欢迎界面；接 1-2 留给 MS-8。
 
 ### 5.3 加载与性能
 

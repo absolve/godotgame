@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/map/bg.gd" id="1_bg"]
+[ext_resource type="SpriteFrames" path="res://sprite/bg_frames.tres" id="2_frames"]
+
+[node name="bg" type="Node2D"]
+z_index = -10
+script = ExtResource("1_bg")
+
+[node name="ani" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")

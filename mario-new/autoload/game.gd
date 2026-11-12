@@ -26,6 +26,8 @@ var score: int = 0
 var coins: int = 0
 ## 关卡 BGM 逻辑名（level_map 从 JSON 的 music 字段写入，星星无敌结束后要切回）
 var levelBgmName: String = "overworld"
+## 关卡编号显示名（结算画面与 HUD 的 WORLD 字段）
+var worldName: String = "1-1"
 ## 关卡剩余时间（秒），由 level_map 用 JSON 的 time 字段启动倒计时
 var timeRemaining: float = 0.0
 ## 上次广播给 HUD 的整数秒，避免每帧重发
@@ -40,6 +42,8 @@ var timeBonusActive: bool = false
 var timeBonusAccum: float = 0.0
 ## 本关结算是否已完成（levelFinished 一次性发射）
 var levelFinishLatched: bool = false
+## 关底烟花数量（抓杆时按剩余时间个位定，mari0 flag()）
+var fireworkCount: int = 0
 
 
 ## 开局：关卡载入完成后调用，接管时钟与结算状态
@@ -52,6 +56,7 @@ func startLevel(levelTime: float) -> void:
 	timeBonusActive = false
 	timeBonusAccum = 0.0
 	levelFinishLatched = false
+	fireworkCount = 0
 	notifyTimeChange()
 
 
@@ -105,6 +110,14 @@ func getFlagScore(touchHeight: float) -> int:
 		if touchHeight < GameType.FLAG_HEIGHT_BANDS[i]:
 			return GameType.FLAG_SCORES[i]
 	return GameType.FLAG_SCORES[GameType.FLAG_SCORES.size() - 1]
+
+
+## 关底烟花数量：剩余时间个位为 1/3/6 时按该数放，否则不放（mari0 flag()）
+func countFireworks(timeValue: float) -> int:
+	var lastDigit: int = int(ceilf(timeValue)) % 10
+	if lastDigit == 1 or lastDigit == 3 or lastDigit == 6:
+		return lastDigit
+	return 0
 
 
 ## 旗杆走开后的时间分结算（mari0 subtractscore 段），扣完自动发 levelFinished

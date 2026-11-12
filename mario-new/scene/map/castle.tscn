@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/map/castle.gd" id="1_castle"]
+[ext_resource type="Texture2D" path="res://sprite/castle_flag.png" id="2_flag"]
+
+[node name="castle" type="Node2D"]
+script = ExtResource("1_castle")
+
+[node name="body" type="Polygon2D" parent="."]
+color = Color(0.74, 0.74, 0.78, 1)
+polygon = PackedVector2Array(-64, 0, -64, -96, -40, -96, -40, -128, 40, -128, 40, -96, 64, -96, 64, 0)
+
+[node name="merlonLeft" type="Polygon2D" parent="."]
+color = Color(0.6, 0.6, 0.65, 1)
+polygon = PackedVector2Array(-64, -96, -64, -112, -48, -112, -48, -96)
+
+[node name="merlonRight" type="Polygon2D" parent="."]
+color = Color(0.6, 0.6, 0.65, 1)
+polygon = PackedVector2Array(48, -96, 48, -112, 64, -112, 64, -96)
+
+[node name="door" type="Polygon2D" parent="."]
+color = Color(0.1, 0.1, 0.14, 1)
+polygon = PackedVector2Array(-16, 0, -16, -32, 0, -44, 16, -32, 16, 0)
+
+[node name="windowLeft" type="Polygon2D" parent="."]
+color = Color(0.16, 0.16, 0.22, 1)
+polygon = PackedVector2Array(-52, -64, -52, -84, -36, -84, -36, -64)
+
+[node name="windowRight" type="Polygon2D" parent="."]
+color = Color(0.16, 0.16, 0.22, 1)
+polygon = PackedVector2Array(36, -64, 36, -84, 52, -84, 52, -64)
+
+[node name="towerWindow" type="Polygon2D" parent="."]
+color = Color(0.16, 0.16, 0.22, 1)
+polygon = PackedVector2Array(-8, -112, -8, -124, 8, -124, 8, -112)
+
+[node name="pole" type="Polygon2D" parent="."]
+color = Color(0.88, 0.88, 0.92, 1)
+polygon = PackedVector2Array(-1, -128, 1, -128, 1, -192, -1, -192)
+
+[node name="flag" type="Sprite2D" parent="."]
+position = Vector2(13, -142)
+texture = ExtResource("2_flag")

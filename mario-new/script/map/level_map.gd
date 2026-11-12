@@ -4,6 +4,10 @@ extends Node2D
 const STATIC_TILE_SCENE: PackedScene = preload("res://scene/static.tscn")
 const MARIO_SCENE: PackedScene = preload("res://scene/player/mario.tscn")
 const FLAGPOLE_SCENE: PackedScene = preload("res://scene/map/flagpole.tscn")
+const BG_SCENE: PackedScene = preload("res://scene/map/bg.tscn")
+const CASTLE_SCENE: PackedScene = preload("res://scene/map/castle.tscn")
+const FIREWORK_SCENE: PackedScene = preload("res://scene/fx/firework.tscn")
+const LEVEL_CLEAR_SCENE: PackedScene = preload("res://scene/ui/level_clear.tscn")
 const WELCOME_SCENE_PATH: String = "res://scene/ui/welcome.tscn"
 ## 图块类型 → 专用场景；未列出的类型走 static.tscn 占位外观
 const SUPPORTED_TILE_SCENES: Dictionary[String, PackedScene] = {
@@ -23,6 +27,10 @@ var levelWidth: float = 0.0
 var flagX: float = 0.0
 var flagImage: Polygon2D = null
 var hasFlagTile: bool = false
+var hasCastleTile: bool = false
+var castleTileX: int = 0
+## 关底城堡（castleFlag 标记格生成，升旗与烟花都挂在它上面）
+var castle: Castle = null
 ## 待生成敌人（进相机范围才实例化，DESIGN.md §5.3）
 var enemySpawns: Array[Dictionary] = []
 ## 已生成敌人，用于出屏回收
@@ -84,6 +92,7 @@ func loadLevel(filePath: String) -> bool:
 	var flagTileX: int = 0
 	var flagTileY: int = 13
 	hasFlagTile = false
+	hasCastleTile = false
 	enemySpawns.clear()
 	activeEnemies.clear()
 	for tileValue: Variant in tileDataArray:
@@ -97,6 +106,13 @@ func loadLevel(filePath: String) -> bool:
 			hasFlagTile = true
 			flagTileX = tileX
 			flagTileY = int(tileData.get("y", 13))
+			continue
+		if tileType == "castleFlag":
+			hasCastleTile = true
+			castleTileX = tileX
+			continue
+		if tileType == "bg":
+			addBackground(tileData)
 			continue
 		if GameType.ENEMY_SPAWN_SCENES.has(tileType):
 			enemySpawns.append(makeEnemySpawn(tileType, tileData))
@@ -123,13 +139,31 @@ func loadLevel(filePath: String) -> bool:
 
 	if hasFlagTile:
 		setupFlagpole(flagTileX, flagTileY, mario)
+	if hasCastleTile:
+		setupCastle()
 
 	if not skippedTypes.is_empty():
 		print("Skipped unsupported map tile types: ", skippedTypes)
-	Game.levelLoaded.emit(str(levelData.get("mapName", filePath.get_file().get_basename())))
+	var worldName: String = str(levelData.get("mapName", filePath.get_file().get_basename()))
+	Game.worldName = worldName
+	Game.levelLoaded.emit(worldName)
 	Game.startLevel(float(levelData.get("time", 400)))
 	startLevelBgm(str(levelData.get("music", "overworld")))
 	return true
+
+
+## 背景装饰：纯渲染节点，挂在图块容器下（z_index 已在场景里设为 -10）
+func addBackground(tileData: Dictionary) -> void:
+	var background: Bg = BG_SCENE.instantiate() as Bg
+	tileContainer.add_child(background)
+	background.configure(tileData)
+
+
+## 城堡：标记格中心对齐、底边贴地表线（当前只做地上关卡）
+func setupCastle() -> void:
+	castle = CASTLE_SCENE.instantiate() as Castle
+	castle.position = Vector2((float(castleTileX) + 0.5) * GameType.BLOCK_SIZE, 13.0 * GameType.BLOCK_SIZE)
+	add_child(castle)
 
 
 ## 关卡 BGM：记录逻辑名供星星无敌结束后切回，并重置低时间加速状态
@@ -159,10 +193,42 @@ func setupFlagpole(tileX: int, markerY: int, flagMario: Mario) -> void:
 	flagMario.flagBottomY = surfaceY + 2.0
 
 
+## 关底收尾：镜头移到城堡 → 升旗 → 按数量放烟花 → 通关结算画面（mari0 castleflagmove / firework 段）
 func onLevelFinished() -> void:
-	# TODO: 降城堡旗 + 烟花（mari0 castleflagmove/firework 段），完成后 nextLevel()
 	SoundUtil.playSfx("levelEnd")
-	print("Level finished. Score: ", Game.score)
+	focusCastle()
+	var flagTime: float = 0.0
+	if castle != null:
+		flagTime = castle.raiseFlag()
+	await get_tree().create_timer(maxf(flagTime, 0.2)).timeout
+	for i: int in range(Game.fireworkCount):
+		spawnFirework(i)
+		await get_tree().create_timer(GameType.FIREWORK_DELAY).timeout
+	await get_tree().create_timer(GameType.FIREWORK_END_TIME).timeout
+	showLevelClear()
+
+
+## 收尾镜头：画面移到城堡（相机仍锁定，不再跟随玩家）
+func focusCastle() -> void:
+	if castle == null:
+		return
+	cameraFollow.focusOn(castle.position.x)
+
+
+func spawnFirework(index: int) -> void:
+	var firework: Firework = FIREWORK_SCENE.instantiate() as Firework
+	firework.scoreIndex = index
+	var origin: Vector2 = Vector2(levelWidth - 96.0, 300.0)
+	if castle != null:
+		origin = castle.global_position
+	firework.position = origin + Vector2(0, -150.0)
+	add_child(firework)
+	firework.launch()
+
+
+## 通关结算画面（接下一关留给 MS-8）
+func showLevelClear() -> void:
+	add_child(LEVEL_CLEAR_SCENE.instantiate())
 
 
 ## 死亡后重开本关（MS-2 接入死亡触发点；整场重载保证图块/敌人/计时一致复位）

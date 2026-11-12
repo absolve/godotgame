@@ -306,14 +306,18 @@ func grabFlag() -> void:
 	bodyArea.monitoring = false
 	var touchBottomY: float = bodyBottomY()
 	Game.addScore(Game.getFlagScore(maxf(flagBottomY - touchBottomY, 0.0)))
+	Game.fireworkCount = Game.countFireworks(Game.timeRemaining)
 	flagSlideDistance = maxf(flagBottomY - touchBottomY, 0.0)
 	stateMachine.transitionTo(&"FlagSlide")
 
 
-## 走开阶段：定速向右，物理仍由 move_and_slide 负责（mari0 speedx=4.27 奔跑速度档）
+## 走开阶段：定速向右 + 重力，不经输入驱动（mari0 speedx=4.27 奔跑档速度）
+## 走这条路径是因为 updateGroundMovement 会把无输入的横向速度按滑行摩擦清零
 func flagWalkForward(delta: float) -> void:
+	velocity.y = minf(velocity.y + GameType.MARIO_GRAVITY * delta, GameType.MARIO_MAX_FALL_SPEED)
 	velocity.x = GameType.MARIO_RUN_MAX_SPEED
-	updateGroundMovement(delta)
+	move_and_slide()
+	applyHorizontalLimits()
 
 
 func playAnimation(animationName: StringName) -> void:

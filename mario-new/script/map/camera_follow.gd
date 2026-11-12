@@ -34,6 +34,12 @@ func getViewLeftEdge() -> float:
 	return position.x - viewWidth * 0.5
 
 
+## 强制把画面中心移到指定 x（关底收尾用，仍保持 locked 不跟随玩家）
+func focusOn(focusX: float) -> void:
+	var halfWidth: float = viewWidth * 0.5
+	position.x = clampf(focusX, halfWidth, maxf(halfWidth, levelWidth - halfWidth))
+
+
 func getPlayerMaxX(bodyHalfWidth: float) -> float:
 	return levelWidth - bodyHalfWidth
 

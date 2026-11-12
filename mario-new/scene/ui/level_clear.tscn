@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/ui/level_clear.gd" id="1_clear"]
+[ext_resource type="FontFile" path="res://font/PressStart2P.ttf" id="2_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.08, 0.08, 0.12, 0.92)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.85, 0.85, 0.9, 1)
+
+[node name="LevelClear" type="CanvasLayer"]
+layer = 3
+script = ExtResource("1_clear")
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = 176.0
+offset_top = 128.0
+offset_right = 464.0
+offset_bottom = 352.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Title" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 264.0
+offset_bottom = 48.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "COURSE CLEAR!"
+horizontal_alignment = 1
+
+[node name="WorldLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 64.0
+offset_right = 120.0
+offset_bottom = 88.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+text = "WORLD"
+
+[node name="WorldValue" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 64.0
+offset_right = 264.0
+offset_bottom = 88.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+text = "1-1"
+horizontal_alignment = 2
+
+[node name="ScoreLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 100.0
+offset_right = 120.0
+offset_bottom = 124.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+text = "SCORE"
+
+[node name="ScoreValue" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 100.0
+offset_right = 264.0
+offset_bottom = 124.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+text = "0000000"
+horizontal_alignment = 2
+
+[node name="CoinsLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 136.0
+offset_right = 120.0
+offset_bottom = 160.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+text = "COINS"
+
+[node name="CoinsValue" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 136.0
+offset_right = 264.0
+offset_bottom = 160.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+text = "x00"
+horizontal_alignment = 2
+
+[node name="LivesLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 172.0
+offset_right = 120.0
+offset_bottom = 196.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+text = "LIVES"
+
+[node name="LivesValue" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 172.0
+offset_right = 264.0
+offset_bottom = 196.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+text = "x03"
+horizontal_alignment = 2
+
+[node name="Hint" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 204.0
+offset_right = 264.0
+offset_bottom = 220.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "PRESS H / G / ENTER"
+horizontal_alignment = 1
